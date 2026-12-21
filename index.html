@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNKNOWN ARCHIVE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            opacity: 0.15;
+            z-index: 10;
+        }
+
+        .hidden-hint {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            color: #222;
+            font-size: 1.2rem;
+            opacity: 0.15;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .title {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: normal;
+            letter-spacing: 0.3rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: #888;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 0.8s;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #aaa;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 1.4s;
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 2s;
+        }
+
+        input[type="password"] {
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            color: #e0e0e0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            padding: 0.8rem 1rem;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="password"]:focus {
+            border-color: #666;
+        }
+
+        .btn {
+            background-color: transparent;
+            border: 1px solid #444;
+            color: #e0e0e0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            border-color: #777;
+            background-color: #111;
+        }
+
+        .status {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            min-height: 2rem;
+            opacity: 0;
+        }
+
+        .denied {
+            color: #ff4444;
+            animation: flash 0.5s ease;
+        }
+
+        .granted {
+            color: #44ff44;
+        }
+
+        .file-section {
+            margin-top: 3rem;
+            opacity: 0;
+        }
+
+        .file-section.visible {
+            display: block;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .file-info {
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 2rem;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #333;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes flash {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            animation: scan 3s linear infinite;
+            opacity: 0;
+        }
+
+        .unlocking .scanline {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-overlay"></div>
+    <div class="hidden-hint">1818</div>
+    <div class="container">
+        <h1 class="title">UNKNOWN ARCHIVE</h1>
+        <p class="subtitle">ACCESS REQUIRED</p>
+        <p class="quote">"El conocimiento es la llave."</p>
+        
+        <div class="input-group">
+            <input type="password" id="passwordInput" placeholder="INTRODUCIR CÓDIGO" autocomplete="off">
+            <br>
+            <button class="btn" id="unlockBtn">[ UNLOCK ]</button>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="file-section" id="fileSection">
+            <p class="file-info">FILE AVAILABLE: 001.png</p>
+            <a href="001.png" download class="btn">[ DOWNLOAD FILE ]</a>
+        </div>
+
+        <div class="scanline" id="scanline"></div>
+    </div>
+
+    <footer>UNAUTHORIZED ACCESS IS PROHIBITED</footer>
+
+    <script>
+        const correctPassword = "12 de febrero de 1818";
+        const passwordInput = document.getElementById('passwordInput');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const status = document.getElementById('status');
+        const container = document.querySelector('.container');
+
+        // Mostrar la descarga de la imagen desde el principio
+        const fileSection = document.getElementById('fileSection');
+        setTimeout(() => {
+            fileSection.style.display = 'block';
+            fileSection.style.opacity = '1';
+            fileSection.style.animation = 'fadeIn 1s ease forwards';
+        }, 3000);
+
+        function normalizeString(str) {
+            return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, ' ').trim();
+        }
+
+        function checkPassword() {
+            const input = normalizeString(passwordInput.value);
+            if (input === normalizeString(correctPassword)) {
+                container.classList.add('unlocking');
+                status.textContent = "VERIFYING...";
+                status.style.opacity = '1';
+                
+                setTimeout(() => {
+                    container.classList.remove('unlocking');
+                    status.innerHTML = `<span class="granted">ACCESS GRANTED</span><br><br>"Se ha autorizado el acceso completo al archivo."`;
+                }, 1500);
+            } else {
+                status.innerHTML = `<span class="denied">ACCESS DENIED</span>`;
+                passwordInput.value = '';
+                setTimeout(() => {
+                    status.innerHTML = '';
+                }, 2000);
+            }
+        }
+
+        unlockBtn.addEventListener('click', checkPassword);
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+    </script>
+</body>
+</html>
