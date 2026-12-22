@@ -142,6 +142,11 @@
             animation: flash 0.5s ease;
         }
 
+        .troll-message {
+            color: #ffaa00;
+            animation: glitch 0.3s infinite alternate;
+        }
+
         .granted {
             color: #44ff44;
         }
@@ -149,6 +154,7 @@
         .file-section {
             margin-top: 3rem;
             opacity: 0;
+            display: none;
         }
 
         .file-section.visible {
@@ -159,6 +165,107 @@
         .file-info {
             margin-bottom: 2rem;
             color: #ccc;
+        }
+
+        /* Archivo 002 desbloqueado con contraseña inicial */
+        .archive-entry-002 {
+            margin-top: 3rem;
+            opacity: 0;
+            display: none;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .archive-entry-002.visible {
+            display: block;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        .archive-title {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            letter-spacing: 0.15rem;
+        }
+
+        .archive-text {
+            color: #ccc;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .archive-signature {
+            color: #888;
+            text-align: right;
+            margin-bottom: 3rem;
+        }
+
+        .reference-link {
+            color: #6699ff;
+            text-decoration: none;
+            border-bottom: 1px solid #3366aa;
+        }
+
+        .reference-link:hover {
+            border-color: #6699ff;
+        }
+
+        /* Sección secreta Archivo 003 */
+        .archive-section-003 {
+            margin-top: 3rem;
+            opacity: 0;
+            display: none;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .archive-section-003.visible {
+            display: block;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        .location-index-title {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .location-item {
+            background-color: #0a0a0a;
+            border: 1px solid #222;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            justify-content: space-between;
+            transition: border-color 0.3s ease;
+            flex-wrap: wrap;
+        }
+
+        .location-item:hover {
+            border-color: #444;
+        }
+
+        .location-number {
+            color: #777;
+            font-weight: bold;
+            min-width: 30px;
+        }
+
+        .location-code {
+            color: #bbb;
+            flex-grow: 1;
+        }
+
+        .location-status {
+            color: #ff4444;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
         }
 
         footer {
@@ -183,6 +290,14 @@
             0% { opacity: 0; }
             50% { opacity: 1; }
             100% { opacity: 0; }
+        }
+
+        @keyframes glitch {
+            0% { transform: translateX(0px); }
+            25% { transform: translateX(-2px); }
+            50% { transform: translateX(2px); }
+            75% { transform: translateX(-1px); }
+            100% { transform: translateX(0px); }
         }
 
         @keyframes scan {
@@ -222,9 +337,67 @@
 
         <div class="status" id="status"></div>
 
+        <!-- Sección de descarga de archivo 001 (siempre visible) -->
         <div class="file-section" id="fileSection">
             <p class="file-info">FILE AVAILABLE: 001.png</p>
             <a href="001.png" download class="btn">[ DOWNLOAD FILE ]</a>
+        </div>
+
+        <!-- Archivo 002: se desbloquea con contraseña 12 de febrero de 1818 -->
+        <div class="archive-entry-002" id="archive002">
+            <h2 class="archive-title">UNKNOWN ARCHIVE<br>ARCHIVE ENTRY Nº 002</h2>
+            <div class="archive-text">
+                Felicidades.<br><br>
+                Han conseguido descifrar el primer mensaje. Sin embargo, esto no es más que el comienzo.<br><br>
+                El conocimiento no se encuentra en una sola respuesta, sino en la capacidad de conectar aquello que aparentemente no tiene relación.<br><br>
+                La siguiente etapa se encuentra en un documento que muchos conocen, pero pocos observan con detenimiento.<br><br>
+                No busquen una respuesta inmediata. Lean. Analicen. Comparen.<br><br>
+                REFERENCIA Nº 002:<br>
+                <a href="https://es.wikipedia.org/wiki/Galvarino_(Chile)" target="_blank" class="reference-link">https://es.wikipedia.org/wiki/Galvarino_(Chile)</a><br><br>
+                Una parte de la respuesta ya la conocen. La otra permanece oculta entre estas líneas.
+            </div>
+            <p class="archive-signature">— JATQO</p>
+        </div>
+
+        <!-- Sección secreta Archivo 003, desbloqueada con Plaza 1882 -->
+        <div class="archive-section-003" id="archive003">
+            <h2 class="archive-title">UNKNOWN ARCHIVE<br>ARCHIVE ENTRY Nº 003</h2>
+            <div class="archive-text">
+                "Han conseguido encontrar una nueva conexión.<br><br>
+                Pero el conocimiento no termina aquí.<br><br>
+                Existen mensajes esperando ser encontrados.<br><br>
+                Algunas respuestas no se encuentran en una pantalla, sino en lugares que probablemente han recorrido muchas veces."
+            </div>
+            <p class="archive-signature">— JATQO</p>
+
+            <h3 class="location-index-title">LOCATION INDEX</h3>
+            <div class="location-list">
+                <div class="location-item">
+                    <span class="location-number">01</span>
+                    <span class="location-code">Mixwx-Mbodlix</span>
+                    <span class="location-status">STATUS: LOCKED</span>
+                </div>
+                <div class="location-item">
+                    <span class="location-number">02</span>
+                    <span class="location-code">UIJQTYE-Rqdei</span>
+                    <span class="location-status">STATUS: LOCKED</span>
+                </div>
+                <div class="location-item">
+                    <span class="location-number">03</span>
+                    <span class="location-code">Nodbkc nov ryczsdkv</span>
+                    <span class="location-status">STATUS: LOCKED</span>
+                </div>
+                <div class="location-item">
+                    <span class="location-number">04</span>
+                    <span class="location-code">[CÓDIGO PENDIENTE]</span>
+                    <span class="location-status">STATUS: LOCKED</span>
+                </div>
+                <div class="location-item">
+                    <span class="location-number">05</span>
+                    <span class="location-code">[CÓDIGO PENDIENTE]</span>
+                    <span class="location-status">STATUS: LOCKED</span>
+                </div>
+            </div>
         </div>
 
         <div class="scanline" id="scanline"></div>
@@ -233,14 +406,18 @@
     <footer>UNAUTHORIZED ACCESS IS PROHIBITED</footer>
 
     <script>
-        const correctPassword = "12 de febrero de 1818";
         const passwordInput = document.getElementById('passwordInput');
         const unlockBtn = document.getElementById('unlockBtn');
         const status = document.getElementById('status');
         const container = document.querySelector('.container');
+        const fileSection = document.getElementById('fileSection');
+        const archive002 = document.getElementById('archive002');
+        const archive003 = document.getElementById('archive003');
+
+        // Palabras que activan el mensaje de troll
+        const trollWords = ["nexus", "vmfca", "xohec"];
 
         // Mostrar la descarga de la imagen desde el principio
-        const fileSection = document.getElementById('fileSection');
         setTimeout(() => {
             fileSection.style.display = 'block';
             fileSection.style.opacity = '1';
@@ -251,24 +428,48 @@
             return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, ' ').trim();
         }
 
+        function clearAllArchives() {
+            archive002.classList.remove('visible');
+            archive003.classList.remove('visible');
+        }
+
         function checkPassword() {
             const input = normalizeString(passwordInput.value);
-            if (input === normalizeString(correctPassword)) {
-                container.classList.add('unlocking');
-                status.textContent = "VERIFYING...";
-                status.style.opacity = '1';
+            container.classList.add('unlocking');
+            status.textContent = "VERIFYING...";
+            status.style.opacity = '1';
+            clearAllArchives();
+
+            setTimeout(() => {
+                container.classList.remove('unlocking');
                 
-                setTimeout(() => {
-                    container.classList.remove('unlocking');
+                // Contraseña troll: mensaje especial
+                if (trollWords.includes(input)) {
+                    status.innerHTML = `<span class="troll-message">"NO ERES TAN INTELIGENTE COMO CREES ¿EH?"</span><br><br>— JATQO`;
+                    passwordInput.value = '';
+                    setTimeout(() => {
+                        status.innerHTML = '';
+                    }, 3000);
+                }
+                // Contraseña 1: Desbloquea Archivo 001 + Archivo 002
+                else if (input === normalizeString("12 de febrero de 1818") || input === "12021818") {
                     status.innerHTML = `<span class="granted">ACCESS GRANTED</span><br><br>"Se ha autorizado el acceso completo al archivo."`;
-                }, 1500);
-            } else {
-                status.innerHTML = `<span class="denied">ACCESS DENIED</span>`;
-                passwordInput.value = '';
-                setTimeout(() => {
-                    status.innerHTML = '';
-                }, 2000);
-            }
+                    archive002.classList.add('visible');
+                }
+                // Contraseña 2: Desbloquea Archivo 003
+                else if (input === normalizeString("plaza 1882")) {
+                    status.innerHTML = `<span class="granted">ACCESS GRANTED</span><br><br>"Se ha autorizado el acceso al archivo cifrado."`;
+                    archive003.classList.add('visible');
+                }
+                // Contraseña incorrecta normal
+                else {
+                    status.innerHTML = `<span class="denied">ACCESS DENIED</span>`;
+                    passwordInput.value = '';
+                    setTimeout(() => {
+                        status.innerHTML = '';
+                    }, 2000);
+                }
+            }, 1500);
         }
 
         unlockBtn.addEventListener('click', checkPassword);
