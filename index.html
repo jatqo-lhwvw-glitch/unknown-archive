@@ -167,6 +167,18 @@
             color: #ccc;
         }
 
+        /* Sección descarga de video Nexus */
+        .video-section {
+            margin-top: 3rem;
+            opacity: 0;
+            display: none;
+        }
+
+        .video-section.visible {
+            display: block;
+            animation: fadeIn 1s ease forwards;
+        }
+
         /* Archivo 002 desbloqueado con contraseña inicial */
         .archive-entry-002 {
             margin-top: 3rem;
@@ -343,6 +355,12 @@
             <a href="001.png" download class="btn">[ DOWNLOAD FILE ]</a>
         </div>
 
+        <!-- Sección descarga de video Nexus -->
+        <div class="video-section" id="videoSection">
+            <p class="file-info">FILE AVAILABLE: ?????.mp4</p>
+            <a href="nexus.mp4" download class="btn">[ DOWNLOAD FILE ]</a>
+        </div>
+
         <!-- Archivo 002: se desbloquea con contraseña 12 de febrero de 1818 -->
         <div class="archive-entry-002" id="archive002">
             <h2 class="archive-title">UNKNOWN ARCHIVE<br>ARCHIVE ENTRY Nº 002</h2>
@@ -350,6 +368,7 @@
                 Felicidades.<br><br>
                 Han conseguido descifrar el primer mensaje. Sin embargo, esto no es más que el comienzo.<br><br>
                 El conocimiento no se encuentra en una sola respuesta, sino en la capacidad de conectar aquello que aparentemente no tiene relación.<br><br>
+                Todo inicio guarda un final, y todo final conserva el recuerdo de su origen. Ahora les corresponde descubrir dónde comienza este camino y dónde termina su propósito.<br><br>
                 La siguiente etapa se encuentra en un documento que muchos conocen, pero pocos observan con detenimiento.<br><br>
                 No busquen una respuesta inmediata. Lean. Analicen. Comparen.<br><br>
                 REFERENCIA Nº 002:<br>
@@ -411,11 +430,12 @@
         const status = document.getElementById('status');
         const container = document.querySelector('.container');
         const fileSection = document.getElementById('fileSection');
+        const videoSection = document.getElementById('videoSection');
         const archive002 = document.getElementById('archive002');
         const archive003 = document.getElementById('archive003');
 
         // Palabras que activan el mensaje de troll
-        const trollWords = ["nexus", "vmfca", "xohec"];
+        const trollWords = ["vmfca", "xohec"];
 
         // Mostrar la descarga de la imagen desde el principio
         setTimeout(() => {
@@ -431,6 +451,7 @@
         function clearAllArchives() {
             archive002.classList.remove('visible');
             archive003.classList.remove('visible');
+            videoSection.classList.remove('visible');
         }
 
         function checkPassword() {
@@ -443,8 +464,13 @@
             setTimeout(() => {
                 container.classList.remove('unlocking');
                 
+                // Contraseña Nexus: descarga de video
+                if (input === "nexus") {
+                    status.innerHTML = `<span class="granted">ACCESS GRANTED</span>`;
+                    videoSection.classList.add('visible');
+                }
                 // Contraseña troll: mensaje especial
-                if (trollWords.includes(input)) {
+                else if (trollWords.includes(input)) {
                     status.innerHTML = `<span class="troll-message">"NO ERES TAN INTELIGENTE COMO CREES ¿EH?"</span><br><br>— JATQO`;
                     passwordInput.value = '';
                     setTimeout(() => {
